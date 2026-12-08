@@ -76,7 +76,7 @@ Tested with Python 3.10 and PyTorch 2.6 / CUDA 12.4.
 
 ## Data preparation
 
-Download [IVGaze](https://github.com/cv-uky/IVGaze). The reader follows the dataset's **normalized-view protocol** and loads paired Origin/Norm annotations:
+Download [IVGaze](https://github.com/yihuacheng/IVGaze). The reader follows the dataset's **normalized-view protocol** and loads paired Origin/Norm annotations:
 
 ```
 data/IVGaze/
