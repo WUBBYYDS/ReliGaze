@@ -1,0 +1,10 @@
+# Core dependencies (tested with Python 3.10, PyTorch 2.6 / CUDA 12.4)
+torch>=2.0
+torchvision>=0.15
+numpy>=1.24
+PyYAML>=6.0
+easyDict>=0.1.1
+opencv-python>=4.5
+
+# CLIP (OpenAI). Install from the official repository:
+#   pip install git+https://github.com/openai/CLIP.git
