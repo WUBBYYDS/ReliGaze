@@ -1,0 +1,34 @@
+train:
+  seed: 123
+  epochs: 120
+  batch_size: 128
+  lr: 0.0005
+  weight_decay: 0.01
+  warmup_epochs: 5
+  # Two-stage training: first stage disables the occlusion gate and LBSW
+  # (pure visual routing, full loss weights), then stage 2 injects c.
+  stage1_epochs: 3
+  device: cuda
+
+  # IVGaze normalized-view protocol: Origin and Norm labels are paired.
+  data:
+    images:
+      origin: ./data/IVGaze/Origin
+      norm: ./data/IVGaze/Norm
+    # Three label files per fold (subject-wise 3-fold CV).
+    # Each file is whitespace-separated with a header line; see data/reader_occ.py.
+    origin_folds:
+      - ./data/IVGaze/Origin/label_class/train0_occ.txt
+      - ./data/IVGaze/Origin/label_class/train1_occ.txt
+      - ./data/IVGaze/Origin/label_class/train2_occ.txt
+    norm_folds:
+      - ./data/IVGaze/Norm/label_class/train0_occ.txt
+      - ./data/IVGaze/Norm/label_class/train1_occ.txt
+      - ./data/IVGaze/Norm/label_class/train2_occ.txt
+    header: true
+    num_workers: 4
+
+  model:
+    use_se: true
+
+  save_dir: ./checkpoints
